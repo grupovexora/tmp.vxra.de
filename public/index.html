@@ -1,0 +1,70 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f6fd"><title>VeXora Mail · Correo temporal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6fd;color:#201e40;font:15px system-ui,sans-serif}main{width:min(960px,92%);margin:auto}header,footer,.bar,.brand,button,.flex{display:flex;align-items:center;gap:10px}header,footer,.bar{justify-content:space-between}header{height:94px}.brand{font-size:23px;letter-spacing:-1px;font-weight:800}.brand span{color:#7152dc;font-weight:500;margin-left:-5px}button{font:600 14px system-ui;background:transparent;color:inherit;cursor:pointer;border:0;padding:12px;border-radius:12px;justify-content:center}button:hover{background:#8068ec19}button:disabled{opacity:.55;cursor:default}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{background:radial-gradient(ellipse at 93% 120%,#976cfe,transparent 60%),linear-gradient(112deg,#20174e,#4932ac);color:white;border-radius:26px;padding:42px;position:relative;overflow:hidden;box-shadow:0 14px 36px #41309920}.hero>div{position:relative}.sky{position:absolute;right:0;top:0;height:100%;width:39%;stroke:none}.label{font-size:12px;letter-spacing:2px;color:#d3caff;font-weight:700}h1{font-size:clamp(20px,3.3vw,34px);letter-spacing:-.05em;margin:13px 0 26px;overflow-wrap:anywhere}.primary{background:white;color:#39258a;padding:14px 20px}.primary:hover{background:#ede9ff}.ghost{border:1px solid #ffffff52;background:#ffffff10}.timer{margin-top:28px;color:#e2dcff;font-size:14px}.timer b{font-variant-numeric:tabular-nums;color:white}
+section,dialog{background:white;border:1px solid #e7e5f4;border-radius:23px;box-shadow:0 6px 25px #28215406}section{margin:26px 0 14px;overflow:hidden}.bar{padding:17px 26px;border-bottom:1px solid #edeaf6}h2{font-size:19px;letter-spacing:-.6px;margin:0}small{color:#6948d5;background:#f1edff;padding:4px 9px;border-radius:9px;font-size:13px}#refresh{color:#6344cb}.empty{text-align:center;padding:43px 12px 52px}.empty svg{width:110px;height:84px;stroke:none}.empty h2{margin:12px 0 7px}p,footer,#status{color:#706e88;font-size:14px;line-height:1.6}p{margin:5px 0}footer{padding:0 6px 30px;font-size:12px}dialog{width:min(490px,94vw);padding:25px;color:inherit;overflow-wrap:anywhere}dialog::backdrop{background:#19153480}dialog button{margin:15px 0 0 auto;color:#6540db}pre{font:15px/1.6 system-ui;white-space:pre-wrap}#status{color:#a13653;text-align:center}.row{width:100%;justify-content:space-between;padding:20px;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #eee}.row span{min-width:0}.row p{font-weight:400}#notice{position:fixed;bottom:24px;background:#211949;color:white;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:20px}#notice:empty{display:none}
+@media(max-width:680px){header{height:76px}.brand{font-size:20px}.hero{padding:28px 18px}.sky{height:105px;width:115px;top:-10px;right:-7px}h1{margin-top:38px;font-size:4.95vw}.bar{padding:12px}.bar h2{font-size:16px}button,.primary{padding:12px 10px;font-size:13px}.bar .flex{gap:5px}footer{flex-wrap:wrap}.empty{padding:36px 10px}}
+</style>
+<main><header><div class="brand"><svg style="width:39px;height:39px" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#714bea" stroke="none"/><path d="M7 12L20 30 33 12 20 20Z" fill="white" stroke="white"/></svg>VeXora <span>Mail</span></div><button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.1"/></svg>Cómo funciona</button></header>
+<article class="hero">
+<svg class="sky" viewBox="0 0 380 270" aria-hidden="true"><defs><linearGradient id="wing" x2=".8" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c2c5ff"/></linearGradient><path id="star" d="M0 -9Q1 0 8 0Q0 1 0 9Q-1 0-8 0Q0-1 0-9" fill="#fff"/></defs>
+<circle cx="250" cy="138" r="116" fill="#ffffff09"/><circle cx="250" cy="138" r="91" fill="#ffffff0c"/>
+<path d="M-10 236C160 276 136 132 81 185S135 260 207 148" stroke="#d2caff" stroke-width="2" stroke-dasharray="6 8"/>
+<path d="M115 102L324 46 220 220 193 139Z" fill="url(#wing)"/><path d="M193 139L324 46 177 170 171 192Z" fill="#9288ec"/><path d="M171 192L193 139 206 180Z" fill="#6351ce"/><path d="M115 102L324 46 193 139Z" fill="white"/><path d="M193 139L324 46 220 220Z" fill="url(#wing)"/><use href="#star" x="106" y="55"/><use href="#star" x="309" y="177"/><use href="#star" x="155" y="148"/><circle cx="260" cy="231" r="3" fill="#fff"/><circle cx="188" cy="38" r="3" fill="#afaaff"/></svg>
+<div><div class="label">TU CORREO TEMPORAL</div><h1 id="addr">Creando dirección…</h1>
+<div class="flex"><button class="primary" disabled id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v7q0 2 2 2"/></svg>Copiar correo</button>
+<button class="ghost" id="generate"><svg viewBox="0 0 24 24"><path d="M3 7h4c4 0 6 10 10 10h4l-3-3m3 3-3 3M3 17h4l3-3m4-5 3-2h4l-3-3m3 3-3 3"/></svg>Nueva dirección</button></div>
+<div class="timer flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tiempo restante <b id="clock">--:--</b></div></div></article>
+<section><div class="bar"><div class="flex"><h2>Bandeja de entrada</h2><small id="count">0</small></div><button id="refresh"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>Actualizar</button></div>
+<div id="status" role="alert"></div><div id="list"></div><div class="empty" id="empty">
+<svg viewBox="0 0 110 84"><circle cx="55" cy="42" r="40" fill="#f4f1ff"/><path d="M22 36L55 11 88 36V72H22Z" fill="#8263df"/><rect x="31" y="19" width="48" height="44" rx="5" fill="white" stroke="#d7ccff"/><path d="M42 30h26M42 37h17" stroke="#b5a2ef" stroke-width="4"/><path d="M22 36L55 56 88 36V68Q88 72 84 72H26Q22 72 22 68" fill="#beaeff"/><path d="M23 70L55 49 87 70Q87 73 80 73H30Q23 73 23 70" fill="#a38bf5"/><path d="M92 15v12m-6-6h12M12 43v8m-4-4h8" stroke="#9679ef" stroke-width="3"/></svg>
+<h2 id="headline">Esperando mensajes</h2><p id="hint">Los correos nuevos aparecerán aquí automáticamente.</p></div></section>
+<footer><span id="sync">Actualización cada 30 segundos</span><span>Grupo VeXora · Guatemala</span></footer></main>
+<dialog id="modal"><h2 id="title"></h2><p id="sender"></p><pre id="body"></pre><button id="closeBtn">Cerrar</button></dialog><div id="notice" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t
+let box,busy=false,toast
+function show(title,from,body){put('title',title);put('sender',from);put('body',body);$('modal').showModal()}
+$('closeBtn').onclick=()=>$('modal').close()
+$('help').onclick=()=>show('Cómo funciona','Solo recepción · 60 minutos','Copia tu dirección y úsala para recibir mensajes de prueba. Mantén abierta esta pestaña. Al cambiar de dirección, cerrar la pestaña o vencer el plazo puedes perder el acceso.\n\nLos mensajes siguen sujetos a la retención de Resend. Evita datos sensibles. No abras enlaces desconocidos. Solo se muestra texto, sin adjuntos.')
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(box.address);put('notice','Correo copiado');clearTimeout(toast);toast=setTimeout(()=>put('notice',''),2200)}catch{prompt('Copia la dirección',box.address)}}
+async function api(action,id){
+ const r=await fetch('/api/mail',{method:'POST',headers:{'Content-Type':'application/json','X-Mail':'1'},body:JSON.stringify({action,id,token:box?.token})})
+ if(!r.headers.get('content-type')?.includes('application/json'))throw Error('La función de Vercel no está disponible.')
+ const data=await r.json();if(!r.ok){if(r.status===401&&box)box.expires=0;throw Error(data.error)}return data
+}
+function render(rows){
+ $('list').replaceChildren();put('count',rows.length);$('empty').hidden=!!rows.length
+ for(const m of rows){
+ const b=document.createElement('button'),s=document.createElement('span'),p=document.createElement('p')
+ b.className='row';s.textContent=m.subject||'Sin asunto';p.textContent=m.from;s.append(p);b.append(s,new Date(m.created_at).toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'}));b.onclick=()=>run('read',m.id);$('list').append(b)
+ }}
+function tick(){
+ const t=box?Math.max(0,Math.ceil((box.expires-Date.now())/1000)):0
+ $('copy').disabled=!t;$('refresh').disabled=busy||!t;$('generate').disabled=busy
+ if(!box)return
+ put('clock',[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':'))
+ if(!t){box=null;render([]);$('modal').close();put('body','');put('sender','');put('title','');put('addr','Dirección vencida');put('headline','Sesión finalizada');put('hint','Crea una dirección para continuar.');put('sync','Sin conexión al buzón');try{sessionStorage.removeItem('vx')}catch{}}
+}
+async function run(action,id){
+ if(busy)return
+ busy=true;tick();put('status','')
+ try{
+ if(action==='new'){
+ box=await api('new');try{sessionStorage.setItem('vx',JSON.stringify(box))}catch{}
+ render([]);put('addr',box.address);put('headline','Esperando mensajes');put('hint','Los correos nuevos aparecerán aquí automáticamente.');tick();action='list'
+ }
+ put('sync','Consultando…')
+ const data=await api(action,id)
+ if(!box||Date.now()>=box.expires)return
+ if(action==='read')show(data.subject||'Sin asunto',data.from,data.body)
+ else render(data)
+ put('sync','Cada 30 s · Última consulta '+new Date().toLocaleTimeString('es-GT'))
+ }catch(e){put('status',e.message);put('sync','Consulta fallida');if(!box){put('addr','Buzón no disponible');put('headline','Sin conexión');put('hint','Abre el sitio desplegado en Vercel y pulsa Nueva dirección.')}}finally{busy=false;tick()}
+}
+$('generate').onclick=()=>{if(!box||confirm('Perderás el acceso al buzón actual. ¿Crear otro?'))run('new')}
+$('refresh').onclick=()=>run('list')
+try{box=JSON.parse(sessionStorage.getItem('vx'))}catch{}
+if(box?.expires>Date.now()){put('addr',box.address);run('list')}else{box=null;run('new')}
+setInterval(tick,1000);setInterval(()=>{if(box&&!document.hidden)run('list')},30000)
+</script></html>
