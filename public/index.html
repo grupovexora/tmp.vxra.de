@@ -19,7 +19,7 @@ section,dialog{background:white;border:1px solid #e7e5f4;border-radius:23px;box-
 <div id="status" role="alert"></div><div id="list"></div><div class="empty" id="empty">
 <svg viewBox="0 0 110 84"><circle cx="55" cy="42" r="40" fill="#f4f1ff"/><path d="M22 36L55 11 88 36V72H22Z" fill="#8263df"/><rect x="31" y="19" width="48" height="44" rx="5" fill="white" stroke="#d7ccff"/><path d="M42 30h26M42 37h17" stroke="#b5a2ef" stroke-width="4"/><path d="M22 36L55 56 88 36V68Q88 72 84 72H26Q22 72 22 68" fill="#beaeff"/><path d="M23 70L55 49 87 70Q87 73 80 73H30Q23 73 23 70" fill="#a38bf5"/><path d="M92 15v12m-6-6h12M12 43v8m-4-4h8" stroke="#9679ef" stroke-width="3"/></svg>
 <h2 id="headline">Esperando mensajes</h2><p id="hint">Los correos nuevos aparecerán aquí automáticamente.</p></div></section>
-<footer><span id="sync">Actualización cada 30 segundos</span><span>Grupo VeXora · Guatemala</span></footer></main>
+<button style="margin:auto;color:#6344cb" id="diagnose">Comprobar recepción</button><footer><span id="sync">Actualización cada 30 segundos</span><span>Grupo VeXora · Guatemala</span></footer></main>
 <dialog id="modal"><h2 id="title"></h2><p id="sender"></p><pre id="body"></pre><button id="closeBtn">Cerrar</button></dialog><div id="notice" role="status"></div>
 <script>
 const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t
@@ -41,7 +41,7 @@ function render(rows){
  }}
 function tick(){
  const t=box?Math.max(0,Math.ceil((box.expires-Date.now())/1000)):0
- $('copy').disabled=!t;$('refresh').disabled=busy||!t;$('generate').disabled=busy
+ $('diagnose').disabled=busy||!t;$('copy').disabled=!t;$('refresh').disabled=busy||!t;$('generate').disabled=busy
  if(!box)return
  put('clock',[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':'))
  if(!t){box=null;render([]);$('modal').close();put('body','');put('sender','');put('title','');put('addr','Dirección vencida');put('headline','Sesión finalizada');put('hint','Crea una dirección para continuar.');put('sync','Sin conexión al buzón');try{sessionStorage.removeItem('vx')}catch{}}
@@ -57,14 +57,19 @@ async function run(action,id){
  put('sync','Consultando…')
  const data=await api(action,id)
  if(!box||Date.now()>=box.expires)return
- if(action==='read')show(data.subject||'Sin asunto',data.from,data.body)
+ if(action==='check')show('Diagnóstico de recepción','VeXora Mail 2.1 · tmp.vxra.de',data.report)
+ else if(action==='read')show(data.subject||'Sin asunto',data.from,data.body)
  else render(data)
  put('sync','Cada 30 s · Última consulta '+new Date().toLocaleTimeString('es-GT'))
  }catch(e){put('status',e.message);put('sync','Consulta fallida');if(!box){put('addr','Buzón no disponible');put('headline','Sin conexión');put('hint','Abre el sitio desplegado en Vercel y pulsa Nueva dirección.')}}finally{busy=false;tick()}
 }
 $('generate').onclick=()=>{if(!box||confirm('Perderás el acceso al buzón actual. ¿Crear otro?'))run('new')}
+$('diagnose').onclick=()=>run('check')
 $('refresh').onclick=()=>run('list')
 try{box=JSON.parse(sessionStorage.getItem('vx'))}catch{}
 if(box?.expires>Date.now()){put('addr',box.address);run('list')}else{box=null;run('new')}
+setInterval(tick,1000);setInterval(()=>{if(box&&!document.hidden)run('list')},30000)
+</script></html>
+ress);run('list')}else{box=null;run('new')}
 setInterval(tick,1000);setInterval(()=>{if(box&&!document.hidden)run('list')},30000)
 </script></html>
