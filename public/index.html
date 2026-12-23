@@ -4,6 +4,34 @@
 .hero{background:radial-gradient(ellipse at 93% 120%,#976cfe,transparent 60%),linear-gradient(112deg,#20174e,#4932ac);color:white;border-radius:26px;padding:42px;position:relative;overflow:hidden;box-shadow:0 14px 36px #41309920}.hero>div{position:relative}.sky{position:absolute;right:0;top:0;height:100%;width:39%;stroke:none}.label{font-size:12px;letter-spacing:2px;color:#d3caff;font-weight:700}h1{font-size:clamp(20px,3.3vw,34px);letter-spacing:-.05em;margin:13px 0 26px;overflow-wrap:anywhere}.primary{background:white;color:#39258a;padding:14px 20px}.primary:hover{background:#ede9ff}.ghost{border:1px solid #ffffff52;background:#ffffff10}.timer{margin-top:28px;color:#e2dcff;font-size:14px}.timer b{font-variant-numeric:tabular-nums;color:white}
 section,dialog{background:white;border:1px solid #e7e5f4;border-radius:23px;box-shadow:0 6px 25px #28215406}section{margin:26px 0 14px;overflow:hidden}.bar{padding:17px 26px;border-bottom:1px solid #edeaf6}h2{font-size:19px;letter-spacing:-.6px;margin:0}small{color:#6948d5;background:#f1edff;padding:4px 9px;border-radius:9px;font-size:13px}#refresh{color:#6344cb}.empty{text-align:center;padding:43px 12px 52px}.empty svg{width:110px;height:84px;stroke:none}.empty h2{margin:12px 0 7px}p,footer,#status{color:#706e88;font-size:14px;line-height:1.6}p{margin:5px 0}footer{padding:0 6px 30px;font-size:12px}dialog{width:min(490px,94vw);padding:25px;color:inherit;overflow-wrap:anywhere}dialog::backdrop{background:#19153480}dialog button{margin:15px 0 0 auto;color:#6540db}pre{font:15px/1.6 system-ui;white-space:pre-wrap}#status{color:#a13653;text-align:center}.row{width:100%;justify-content:space-between;padding:20px;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #eee}.row span{min-width:0}.row p{font-weight:400}#notice{position:fixed;bottom:24px;background:#211949;color:white;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:20px}#notice:empty{display:none}
 @media(max-width:680px){header{height:76px}.brand{font-size:20px}.hero{padding:28px 18px}.sky{height:105px;width:115px;top:-10px;right:-7px}h1{margin-top:38px;font-size:4.95vw}.bar{padding:12px}.bar h2{font-size:16px}button,.primary{padding:12px 10px;font-size:13px}.bar .flex{gap:5px}footer{flex-wrap:wrap}.empty{padding:36px 10px}}
+
+[hidden]{display:none!important}
+.hero h1{max-width:69%;font-size:clamp(23px,3.15vw,33px)}
+.choices{display:flex;flex-wrap:wrap;gap:9px;max-width:73%}
+#generate{background:#c7fcf0;color:#172858}
+input,select{min-width:0;padding:12px 13px;border:1px solid #dedcf0;border-radius:12px;font:inherit;color:#272047;background:#fafaff}
+input:focus,select:focus,button:focus-visible{outline:3px solid #a89bf5;outline-offset:2px}
+.tools{display:flex;gap:9px;padding:14px 24px;flex-wrap:wrap}
+#search{flex:1;width:130px}
+#switcher{flex:1;max-width:100%}
+#boxes{margin-top:22px;flex-wrap:wrap}
+#boxes button,#saveText,#copyText{color:#6948d5}
+#creator label{display:block;font-size:14px;font-weight:650;margin:16px 0 6px}
+#creator input,#creator select{width:100%}
+#creator h2{font-size:24px}
+#creator p{margin:10px 0}
+#creator .primary{background:#6142d6;color:white}
+#creator button,dialog .flex button{margin:10px 0 0}
+dialog .flex{flex-wrap:wrap;justify-content:flex-end}
+#preview{color:#553ac4;font-weight:650}
+#warning{color:#b1224c}
+.message{display:flex;align-items:center;padding-right:16px;border-top:1px solid #eeecfb}
+.message .row{flex:1;min-width:0;border:none}
+.message .star{color:#704acd;font-size:23px}
+.seen span{font-weight:400;color:#706e88}
+#progress{width:100%;height:4px;position:absolute;bottom:0;left:0;background:#80f3df;transform-origin:left}
+#notice{width:max-content;max-width:95vw;text-align:center}
+@media(max-width:700px){.hero h1,.choices{max-width:100%}.hero h1{font-size:5.1vw}.tools{padding:12px}#boxes{gap:4px}#boxes select{width:65%;font-size:13px}.choices button{font-size:13px}.message{padding-right:4px}.message .row{padding:15px 10px}.sky{width:100px;top:-18px}.bar{flex-wrap:wrap}}
 </style>
 <main><header><div class="brand"><svg style="width:39px;height:39px" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#714bea" stroke="none"/><path d="M7 12L20 30 33 12 20 20Z" fill="white" stroke="white"/></svg>VeXora <span>Mail</span></div><button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.1"/></svg>Cómo funciona</button></header>
 <article class="hero">
@@ -12,61 +40,154 @@ section,dialog{background:white;border:1px solid #e7e5f4;border-radius:23px;box-
 <path d="M-10 236C160 276 136 132 81 185S135 260 207 148" stroke="#d2caff" stroke-width="2" stroke-dasharray="6 8"/>
 <path d="M115 102L324 46 220 220 193 139Z" fill="url(#wing)"/><path d="M193 139L324 46 177 170 171 192Z" fill="#9288ec"/><path d="M171 192L193 139 206 180Z" fill="#6351ce"/><path d="M115 102L324 46 193 139Z" fill="white"/><path d="M193 139L324 46 220 220Z" fill="url(#wing)"/><use href="#star" x="106" y="55"/><use href="#star" x="309" y="177"/><use href="#star" x="155" y="148"/><circle cx="260" cy="231" r="3" fill="#fff"/><circle cx="188" cy="38" r="3" fill="#afaaff"/></svg>
 <div><div class="label">TU CORREO TEMPORAL</div><h1 id="addr">Creando dirección…</h1>
-<div class="flex"><button class="primary" disabled id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v7q0 2 2 2"/></svg>Copiar correo</button>
-<button class="ghost" id="generate"><svg viewBox="0 0 24 24"><path d="M3 7h4c4 0 6 10 10 10h4l-3-3m3 3-3 3M3 17h4l3-3m4-5 3-2h4l-3-3m3 3-3 3"/></svg>Nueva dirección</button></div>
-<div class="timer flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tiempo restante <b id="clock">--:--</b></div></div></article>
+<div class="choices"><button class="primary" disabled id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-2-3-2H6Q3 3 3 6v7q0 2 2 2"/></svg>Copiar correo</button>
+<button class="ghost" id="generate"><svg viewBox="0 0 24 24"><path d="M3 7h4c4 0 6 10 10 10h4l-3-3m3 3-3 3M3 17h4l3-3m4-5 3-2h4l-3-3m3 3-3 3"/></svg>Personalizar</button><button class="ghost" id="random">Aleatoria</button></div>
+<div class="timer flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tiempo restante <b id="clock">--:--</b></div></div><aside id="progress"></aside></article>
+<div class="flex" id="boxes" hidden><select id="switcher" aria-label="Mis buzones"></select><button id="forget">Cerrar buzón</button></div>
 <section><div class="bar"><div class="flex"><h2>Bandeja de entrada</h2><small id="count">0</small></div><button id="refresh"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>Actualizar</button></div>
+<div class="tools"><input type="search" id="search" placeholder="Buscar asunto o remitente" aria-label="Buscar mensajes"><select id="filter" aria-label="Mostrar"><option value="all">Todos</option><option value="unread">Sin leer</option><option value="star">Favoritos</option></select></div>
 <div id="status" role="alert"></div><div id="list"></div><div class="empty" id="empty">
 <svg viewBox="0 0 110 84"><circle cx="55" cy="42" r="40" fill="#f4f1ff"/><path d="M22 36L55 11 88 36V72H22Z" fill="#8263df"/><rect x="31" y="19" width="48" height="44" rx="5" fill="white" stroke="#d7ccff"/><path d="M42 30h26M42 37h17" stroke="#b5a2ef" stroke-width="4"/><path d="M22 36L55 56 88 36V68Q88 72 84 72H26Q22 72 22 68" fill="#beaeff"/><path d="M23 70L55 49 87 70Q87 73 80 73H30Q23 73 23 70" fill="#a38bf5"/><path d="M92 15v12m-6-6h12M12 43v8m-4-4h8" stroke="#9679ef" stroke-width="3"/></svg>
 <h2 id="headline">Esperando mensajes</h2><p id="hint">Los correos nuevos aparecerán aquí automáticamente.</p></div></section>
-<button style="margin:auto;color:#6344cb" id="diagnose">Comprobar recepción</button><footer><span id="sync">Actualización cada 30 segundos</span><span>Grupo VeXora · Guatemala</span></footer></main>
-<dialog id="modal"><h2 id="title"></h2><p id="sender"></p><pre id="body"></pre><button id="closeBtn">Cerrar</button></dialog><div id="notice" role="status"></div>
+<div class="flex" style="justify-content:center;flex-wrap:wrap;color:#6344cb"><button id="diagnose">Comprobar recepción</button><button id="byId">Abrir por ID de Resend</button></div><footer><span id="sync">Actualización cada 30 segundos</span><span>Grupo VeXora · Guatemala</span></footer></main>
+<dialog id="modal"><h2 id="title"></h2><p id="sender"></p><pre id="body"></pre><div class="flex"><button id="copyText">Copiar texto</button><button id="saveText">Descargar TXT</button><button id="closeBtn">Cerrar</button></div></dialog><div id="notice" role="status"></div>
+
+<dialog id="creator"><form id="form" method="post">
+<h2>Elige tu dirección</h2>
+<label for="mode">Tipo de buzón</label>
+<select id="mode"><option value="exact">Dirección exacta · propietario</option><option value="prefix">Nombre con sufijo · público</option></select>
+<label for="alias">Nombre o dirección @tmp.vxra.de</label>
+<input id="alias" placeholder="lex" required maxlength="36" autocapitalize="none" autocomplete="off" spellcheck="false">
+<p id="preview"></p>
+<div id="private"><label for="password">Clave privada del sitio</label><input id="password" type="password" autocomplete="off" placeholder="Clave del propietario"><p>Solo el propietario puede abrir nombres exactos. Usa la clave del sitio, nunca la de Resend. Verás mensajes de la última hora.</p></div>
+<p id="public" hidden>Agregamos un identificador aleatorio a tu nombre. Guarda la pestaña abierta para conservar la sesión.</p>
+<p id="warning" role="alert"></p>
+<div class="flex"><button type="button" id="cancel">Cancelar</button><button id="create" class="primary">Abrir buzón</button></div>
+</form></dialog>
 <script>
 const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t
-let box,busy=false,toast
-function show(title,from,body){put('title',title);put('sender',from);put('body',body);$('modal').showModal()}
+let boxes=[],box,rows=[],busy=false,toast
+try{const old=JSON.parse(sessionStorage.getItem('vx')||'null');boxes=JSON.parse(sessionStorage.getItem('vx3')||'null')||[];if(old&&!sessionStorage.getItem('vx3'))boxes.push({...old,stars:[],read:[]});boxes=boxes.filter(x=>x.expires>Date.now())}catch{}
+function persist(){try{sessionStorage.setItem('vx3',JSON.stringify(boxes));sessionStorage.removeItem('vx')}catch{put('status','No se pudo guardar esta sesión en el navegador.')}}
+function show(title,from,body,message=false){
+ put('title',title);put('sender',from);put('body',body)
+ $('copyText').hidden=$('saveText').hidden=!message
+ $('modal').showModal()
+}
+$('modal').onclose=()=>['title','sender','body'].forEach(k=>put(k,''))
 $('closeBtn').onclick=()=>$('modal').close()
-$('help').onclick=()=>show('Cómo funciona','Solo recepción · 60 minutos','Copia tu dirección y úsala para recibir mensajes de prueba. Mantén abierta esta pestaña. Al cambiar de dirección, cerrar la pestaña o vencer el plazo puedes perder el acceso.\n\nLos mensajes siguen sujetos a la retención de Resend. Evita datos sensibles. No abras enlaces desconocidos. Solo se muestra texto, sin adjuntos.')
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(box.address);put('notice','Correo copiado');clearTimeout(toast);toast=setTimeout(()=>put('notice',''),2200)}catch{prompt('Copia la dirección',box.address)}}
-async function api(action,id){
- const r=await fetch('/api/mail',{method:'POST',headers:{'Content-Type':'application/json','X-Mail':'1'},body:JSON.stringify({action,id,token:box?.token})})
- if(!r.headers.get('content-type')?.includes('application/json'))throw Error('La función de Vercel no está disponible.')
- const data=await r.json();if(!r.ok){if(r.status===401&&box)box.expires=0;throw Error(data.error)}return data
+$('help').onclick=()=>show('Cómo funciona','Solo recepción · 60 minutos','Personalizar permite elegir un nombre con sufijo público o abrir una dirección exacta con la clave privada del propietario. El propietario puede volver a abrir cualquier nombre exacto y ver los últimos 60 minutos. Los demás buzones solo muestran mensajes desde su creación.\n\nCambia de buzón con el selector. Las sesiones, favoritos y lecturas se guardan en esta pestaña. Cerrar un buzón quita su acceso local. Resend conserva los mensajes según su política y el administrador puede verlos. Evita información sensible. Solo se muestra texto, sin adjuntos.')
+async function copy(text,b){
+ if(b.dataset.copying)return;const old=b.cloneNode(true)
+ try{await navigator.clipboard.writeText(text);b.dataset.copying='1';b.textContent='Copiado ✓';setTimeout(()=>{b.replaceChildren(...old.childNodes);delete b.dataset.copying},1400)}catch{prompt('Copia el texto',text)}
 }
-function render(rows){
- $('list').replaceChildren();put('count',rows.length);$('empty').hidden=!!rows.length
- for(const m of rows){
- const b=document.createElement('button'),s=document.createElement('span'),p=document.createElement('p')
- b.className='row';s.textContent=m.subject||'Sin asunto';p.textContent=m.from;s.append(p);b.append(s,new Date(m.created_at).toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'}));b.onclick=()=>run('read',m.id);$('list').append(b)
+$('copy').onclick=()=>copy(box.address,$('copy'))
+$('copyText').onclick=()=>copy($('body').textContent,$('copyText'))
+$('saveText').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([['title','sender','body'].map(k=>$(k).textContent).join('\n\n')],{type:'text/plain;charset=utf-8'}))
+ a.download='VeXora-mensaje.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function preview(){
+ const exact=$('mode').value==='exact'
+ $('private').hidden=!exact;$('public').hidden=exact;$('password').required=exact
+ const name=$('alias').value.toLowerCase().trim().replace(/@tmp\.vxra\.de$/,'')||'lex'
+ put('preview',name+(exact?'':'--…')+'@tmp.vxra.de');put('warning','')
+}
+$('alias').oninput=$('mode').onchange=preview
+$('creator').onclose=()=>{$('password').value=''}
+$('generate').onclick=()=>{preview();$('creator').showModal();$('alias').focus()}
+$('cancel').onclick=()=>$('creator').close()
+$('form').onsubmit=e=>{e.preventDefault();run('new',{mode:$('mode').value,alias:$('alias').value,password:$('mode').value==='exact'?$('password').value:''});$('password').value=''}
+function render(){
+ const q=$('search').value.toLowerCase().trim(),filter=$('filter').value
+ const matches=rows.filter(m=>(m.subject+' '+m.from).toLowerCase().includes(q)&&(filter==='all'||(filter==='star'?box.stars.includes(m.id):!box.read.includes(m.id))))
+ $('list').replaceChildren();put('count',matches.length);$('empty').hidden=matches.length>0
+ put('headline',!box?'Sin buzón activo':rows.length?'Sin coincidencias':'Esperando mensajes')
+ put('hint',!box?'Abre una dirección para comenzar.':rows.length?'Cambia el filtro o la búsqueda.':'La bandeja se actualiza cada 30 segundos.')
+ for(const m of matches){
+ const el=document.createElement('div'),b=document.createElement('button'),s=document.createElement('span'),p=document.createElement('p'),star=document.createElement('button')
+ el.className='message';b.className=box.read.includes(m.id)?'row seen':'row'
+ s.textContent=m.subject||'Sin asunto';p.textContent=m.from;s.append(p)
+ b.append(s,new Date(m.created_at).toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'}))
+ b.onclick=()=>run('read',{id:m.id})
+ const fav=box.stars.includes(m.id)
+ star.className='star';star.textContent=fav?'★':'☆';star.setAttribute('aria-label',fav?'Quitar de favoritos':'Guardar en favoritos')
+ star.onclick=()=>{box.stars=fav?box.stars.filter(x=>x!==m.id):[...box.stars,m.id];persist();render()}
+ el.append(b,star);$('list').append(el)
  }}
-function tick(){
- const t=box?Math.max(0,Math.ceil((box.expires-Date.now())/1000)):0
- $('diagnose').disabled=busy||!t;$('copy').disabled=!t;$('refresh').disabled=busy||!t;$('generate').disabled=busy
- if(!box)return
- put('clock',[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':'))
- if(!t){box=null;render([]);$('modal').close();put('body','');put('sender','');put('title','');put('addr','Dirección vencida');put('headline','Sesión finalizada');put('hint','Crea una dirección para continuar.');put('sync','Sin conexión al buzón');try{sessionStorage.removeItem('vx')}catch{}}
+$('search').oninput=$('filter').onchange=render
+function menu(){
+ $('boxes').hidden=!boxes.length
+ $('switcher').replaceChildren(...boxes.map(b=>new Option(b.address,b.address,false,b===box)))
+ persist()
 }
-async function run(action,id){
+function activate(b){
+ box=b;rows=[];$('modal').close();$('search').value='';$('filter').value='all'
+ put('addr',box?.address||'Elige tu dirección');put('sync',box?'Consultando…':'Sin buzón activo');put('status','')
+ menu();render()
+}
+function tick(){
+ const now=Date.now()
+ if(boxes.some(x=>x.expires<=now)){
+ boxes=boxes.filter(x=>x.expires>now)
+ if(box&&!boxes.includes(box)){activate(boxes[0]);if(box)setTimeout(()=>run('list'),100)}
+ else menu()
+ }
+ const t=box?Math.max(0,Math.ceil((box.expires-now)/1000)):0
+ for(const k of ['generate','random','create','switcher'])$(k).disabled=busy
+ for(const k of ['diagnose','refresh','forget','byId'])$(k).disabled=busy||!box
+ $('copy').disabled=!box
+ put('clock',box?[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':'):'--:--')
+ $('progress').style.transform='scaleX('+(t/3600)+')'
+}
+async function api(action,extra){
+ const r=await fetch('/api/mail',{method:'POST',headers:{'Content-Type':'application/json','X-Mail':'1'},body:JSON.stringify({action,...extra,token:box?.token})})
+ if(!r.headers.get('content-type')?.includes('application/json'))throw Error('Función de Vercel no disponible.')
+ const data=await r.json()
+ if(!r.ok){if(r.status===401&&box)box.expires=0;throw Error(data.error||'Error de conexión')}
+ return data
+}
+async function run(action,extra={}){
  if(busy)return
- busy=true;tick();put('status','')
+ tick();busy=true;tick();put('status','')
  try{
  if(action==='new'){
- box=await api('new');try{sessionStorage.setItem('vx',JSON.stringify(box))}catch{}
- render([]);put('addr',box.address);put('headline','Esperando mensajes');put('hint','Los correos nuevos aparecerán aquí automáticamente.');tick();action='list'
+ if(boxes.length>=8)throw Error('Cierra un buzón antes de abrir otro. Máximo 8.')
+ const next=await api('new',extra)
+ const old=boxes.find(x=>x.address===next.address)
+ next.stars=old?.stars||[];next.read=old?.read||[]
+ boxes=[next,...boxes.filter(x=>x!==old)]
+ $('creator').close();activate(next);tick();action='list';extra={}
  }
+ if(!box)return
  put('sync','Consultando…')
- const data=await api(action,id)
- if(!box||Date.now()>=box.expires)return
- if(action==='check')show('Diagnóstico de recepción','VeXora Mail 2.1 · tmp.vxra.de',data.report)
- else if(action==='read')show(data.subject||'Sin asunto',data.from,data.body)
- else render(data)
- put('sync','Cada 30 s · Última consulta '+new Date().toLocaleTimeString('es-GT'))
- }catch(e){put('status',e.message);put('sync','Consulta fallida');if(!box){put('addr','Buzón no disponible');put('headline','Sin conexión');put('hint','Abre el sitio desplegado en Vercel y pulsa Nueva dirección.')}}finally{busy=false;tick()}
+ const requestedToken=box.token;const data=await api(action,extra)
+ if(!box||box.token!==requestedToken||Date.now()>=box.expires)return
+ if(action==='check')show('Diagnóstico de recepción','VeXora Mail 3 · tmp.vxra.de',data.report)
+ else if(action==='read'){
+ if(!box.read.includes(data.id))box.read.push(data.id)
+ persist();render();show(data.subject||'Sin asunto',data.from,data.body,true)
+ }else{rows=data;render()}
+ put('sync','Última consulta · '+new Date().toLocaleTimeString('es-GT'))
+ }catch(e){tick();put($('creator').open?'warning':'status',e.message);put('sync','Consulta fallida')}
+ finally{busy=false;tick()}
 }
-$('generate').onclick=()=>{if(!box||confirm('Perderás el acceso al buzón actual. ¿Crear otro?'))run('new')}
+$('switcher').onchange=()=>{activate(boxes.find(b=>b.address===$('switcher').value));run('list')}
+$('forget').onclick=()=>{
+ if(!confirm('¿Cerrar este buzón? Se quitará de esta pestaña y no podrás recuperar una dirección aleatoria.'))return
+ boxes=boxes.filter(b=>b!==box);activate(boxes[0]);tick();if(box)run('list')
+}
+$('random').onclick=()=>run('new')
+$('byId').onclick=()=>{
+ const id=prompt('Pega el ID de recepción de Resend (UUID), no tu clave ni el encabezado Message-ID. Solo se abrirá si corresponde al buzón activo y está dentro de su plazo.')
+ if(!id)return
+ if(!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id.trim())){put('status','Revisa el formato del ID de Resend.');return}
+ run('read',{id:id.trim()})
+}
 $('diagnose').onclick=()=>run('check')
-$('refresh').onclick=()=>run('list')
-try{box=JSON.parse(sessionStorage.getItem('vx'))}catch{}
-if(box?.expires>Date.now()){put('addr',box.address);run('list')}else{box=null;run('new')}
-setInterval(tick,1000);setInterval(()=>{if(box&&!document.hidden)run('list')},30000)
+$('refresh').onclick=()=>{ $('filter').value='all';$('search').value='';render();run('refresh') }
+activate(boxes[0]);run(box?'list':'new')
+setInterval(tick,1000)
+setInterval(()=>{if(box&&!document.hidden&&!$('creator').open)run('list')},30000)
 </script></html>
