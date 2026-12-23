@@ -70,6 +70,3 @@ try{box=JSON.parse(sessionStorage.getItem('vx'))}catch{}
 if(box?.expires>Date.now()){put('addr',box.address);run('list')}else{box=null;run('new')}
 setInterval(tick,1000);setInterval(()=>{if(box&&!document.hidden)run('list')},30000)
 </script></html>
-ress);run('list')}else{box=null;run('new')}
-setInterval(tick,1000);setInterval(()=>{if(box&&!document.hidden)run('list')},30000)
-</script></html>
